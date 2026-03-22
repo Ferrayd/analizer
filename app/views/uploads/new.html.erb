@@ -1,0 +1,16 @@
+<h1>Загрузка файла</h1>
+<%= form_with url: uploads_path, local: true, multipart: true do |f| %>
+  <div>
+    <%= f.label :file, "Выберите XLSX файл" %>
+    <%= f.file_field :file %>
+  </div>
+  <div>
+    <%= f.submit "Загрузить" %>
+  </div>
+<% end %>
+<% if flash[:notice] %>
+  <p style="color: green;"><%= flash[:notice] %></p>
+<% end %>
+<% if flash[:alert] %>
+  <p style="color: red;"><%= flash[:alert] %></p>
+<% end %>

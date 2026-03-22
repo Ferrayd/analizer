@@ -1,0 +1,29 @@
+<h1>Аналитика по неделям</h1>
+<table border="1">
+  <tr>
+    <th>Регион</th>
+    <th>Код региона</th>
+    <th>Период</th>
+    <th>Общие загруженные</th>
+    <th>Нет бюллетеней</th>
+    <th>Числовых значений</th>
+  </tr>
+  <% @weeks.each do |week| %>
+    <tr>
+      <td><%= week.region.name %></td>
+      <td><%= week.region.code %></td>
+      <td><%= "#{week.start_of_week} - #{week.end_of_week}" %></td>
+      <td><%= week.total_loaded_count %></td>
+      <td><%= week.total_ballot_not_count %></td>
+      <td><%= week.total_numeric_value_count %></td>
+    </tr>
+  <% end %>
+</table>
+
+<h2>Выгрузить данные за выбранную неделю</h2>
+<%= form_with url: 'analytics/download', method: :get do %>
+  <label>Начало недели:
+    <%= date_field_tag :week_start, Date.today.beginning_of_week(:monday) %>
+  </label>
+  <%= submit_tag "Выгрузить CSV" %>
+<% end %>
